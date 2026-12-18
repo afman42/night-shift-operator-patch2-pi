@@ -118,14 +118,16 @@ def star4(cx, cy, r, c):
 def crescent(cx, cy, r, c, tilt_deg=0):
     pts = []
     for k in range(41):
-        a = math.radians(41.8 + k * (288.4 - 41.8) / 40 + tilt_deg)
+        a = -1.22 + (-5.06 + 1.22) * k / 40
         pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    r2 = 0.84 * r
-    ox, oy = 0.45 * r, -0.12 * r
-    for k in range(37):
-        a = math.radians(69.4 + k * (260.8 - 69.4) / 36 + tilt_deg)
-        pts.append((cx + ox + r2 * math.cos(a), cy + oy + r2 * math.sin(a)))
-    poly(pts, c)
+    r2 = 0.86 * r
+    for k in range(41):
+        a = 1.0 + (5.28 - 1.0) * k / 40
+        pts.append((cx + 0.38 * r + r2 * math.cos(a), cy + r2 * math.sin(a)))
+    t = math.radians(tilt_deg)
+    ct, st = math.cos(t), math.sin(t)
+    poly([(cx + (px - cx) * ct - (py - cy) * st,
+           cy + (px - cx) * st + (py - cy) * ct) for px, py in pts], c)
 
 GLYPH = {
  'A': [[(0, 6), (2, 0), (4, 6)], [(1, 4), (3, 4)]],
