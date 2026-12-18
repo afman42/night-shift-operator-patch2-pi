@@ -117,12 +117,14 @@ def star4(cx, cy, r, c):
 
 def crescent(cx, cy, r, c, tilt_deg=0):
     pts = []
-    for k in range(37):
-        a = math.radians(-90 + k * 5 + tilt_deg)
+    for k in range(41):
+        a = math.radians(41.8 + k * (288.4 - 41.8) / 40 + tilt_deg)
         pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    r2 = 0.84 * r
+    ox, oy = 0.45 * r, -0.12 * r
     for k in range(37):
-        a = math.radians(90 + k * 5 + tilt_deg)
-        pts.append((cx + r * 0.62 * math.cos(a) + r * 0.45, cy + r * 0.62 * math.sin(a)))
+        a = math.radians(69.4 + k * (260.8 - 69.4) / 36 + tilt_deg)
+        pts.append((cx + ox + r2 * math.cos(a), cy + oy + r2 * math.sin(a)))
     poly(pts, c)
 
 GLYPH = {
@@ -146,11 +148,11 @@ def _glyph(ch, gx, gy, hgt):
         for k in range(len(seg) - 1):
             ax, ay = seg[k]
             bx, by = seg[k + 1]
-            line(gx + ax * sc, gy + ay * sc, gx + bx * sc, gy + by * sc, CREAM, 13)
+            line(gx + ax * sc, gy + ay * sc, gx + bx * sc, gy + by * sc, CREAM, 11)
 
 def arc_text(text, cx, cy, radius, top):
     n = len(text)
-    hgt, adv = 62, 52
+    hgt, adv = 52, 46
     if top:
         total = adv * (n - 1)
         a0 = -90 - (total / 2) / radius * 57.29578
@@ -194,13 +196,13 @@ def scene():
         rect(220, y, 804, y + 14, c)
     rrect(280, 678, 744, 912, 96, INK)
     rrect(292, 690, 732, 900, 90, ORANGE)
-    rrect(404, 722, 620, 868, 42, INK)
-    rrect(412, 730, 612, 860, 36, CREAM)
+    rrect(404, 702, 620, 854, 40, INK)
+    rrect(416, 718, 608, 838, 34, CREAM)
     for (x, c) in ((462, RED), (512, MUSTARD), (562, TEAL)):
-        circle(x, 782, 21, INK)
-        circle(x, 782, 17, c)
-    circle(512, 832, 20, INK)
-    crescent(512, 832, 18, TEAL, 0)
+        circle(x, 764, 21, INK)
+        circle(x, 764, 17, c)
+    circle(512, 810, 18, INK)
+    crescent(512, 810, 16, TEAL, 0)
     rrect(444, 632, 580, 714, 16, INK)
     circle(512, 478, 206, INK)
     circle(512, 478, 196, CREAM)
@@ -218,10 +220,10 @@ def scene():
     arc(512, 520, 34, 30, 150, CYAN, 8)
     for k in range(3):
         line(492 + k * 20, 592, 492 + k * 20, 604, CYAN, 5)
-    line(392, 340, 322, 238, INK, 10)
-    circle(316, 228, 28, INK)
-    circle(316, 228, 24, RED)
-    circle(310, 222, 5, CREAM)
+    line(402, 350, 348, 272, INK, 10)
+    circle(342, 262, 24, INK)
+    circle(342, 262, 20, RED)
+    circle(337, 257, 4, CREAM)
     line(700, 560, 624, 606, INK, 9)
     circle(618, 608, 15, RED)
     circle(615, 604, 4, CREAM)
